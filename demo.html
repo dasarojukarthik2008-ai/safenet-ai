@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Live Demo — SafeNet Expo</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head><body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">SafeNet Expo</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="tools.html">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Live Demo – ready for presentation</h1>
+  <p>Use these three panels to demonstrate real detection-like behavior. For reliability in the expo, use Chrome (supports camera BarcodeDetector).</p>
+
+  <section class="card">
+    <h2>1) VoiceShield — Upload audio or paste transcript</h2>
+    <p><strong>Method A (fast):</strong> Paste a transcript (copy real call text) and click Analyze — fast and deterministic.</p>
+    <textarea id="transcript" placeholder="Paste call transcript here..." rows="5"></textarea><br/>
+    <button id="analyze-transcript" class="btn">Analyze Transcript</button>
+    <pre id="transcript-output" class="output"></pre>
+    <hr/>
+    <p><strong>Method B (audio):</strong> Upload a short WAV/MP3 and click Analyze Audio — offline heuristics run (spectral variance, duration, clipping).</p>
+    <input id="audio-file" type="file" accept="audio/*" />
+    <button id="analyze-audio" class="btn">Analyze Audio</button>
+    <pre id="audio-output" class="output"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2) SafeQR — Camera scan or paste</h2>
+    <p>Click <em>Start Camera Scan</em> to use your webcam (Chrome). Or paste QR content/URL below and Scan.</p>
+    <button id="start-camera" class="btn">Start Camera Scan</button>
+    <video id="qr-video" width="320" height="240" style="display:none;border-radius:8px;margin-top:8px;"></video>
+    <div><input id="qr-paste" placeholder="Paste QR text / URL here" style="width:70%" /><button id="qr-scan" class="btn">Scan</button></div>
+    <pre id="qr-output" class="output"></pre>
+  </section>
+
+  <section class="card">
+    <h2>3) AuthGuard — Behavioral risk (simulate)</h2>
+    <label>Hour (0-23): <input id="hour" type="number" min="0" max="23" value="14" /></label><br/>
+    <label>Failed attempts (last hour): <input id="fails" type="number" min="0" value="0" /></label><br/>
+    <label>Device risk (0-100): <input id="devrisk" type="number" min="0" max="100" value="10" /></label><br/>
+    <button id="auth-run" class="btn">Compute Risk</button>
+    <pre id="auth-output" class="output"></pre>
+  </section>
+
+</main>
+
+<script src="assets/js/demo.js"></script>
+<script src="assets/js/main.js"></script>
+</body></html>
